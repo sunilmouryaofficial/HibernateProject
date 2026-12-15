@@ -13,7 +13,7 @@ import org.hibernate.cfg.Configuration;
 	
 	public static void main(String[] args) {
 
-		Student stud=new Student(1, "Sunil", "male", 22);
+		Student stud=new Student(5,"Sachin", "male", 22);
 		
 		
 		SessionFactory sessionFactory = HibernateConfiguration.getSessionFactory();
