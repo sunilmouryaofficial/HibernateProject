@@ -1,5 +1,6 @@
 package com.learning.main;
 
+import com.learning.configuration.HibernateConfiguration;
 import com.learning.entity.Student;
 
 import org.hibernate.Session;
@@ -12,11 +13,10 @@ import org.hibernate.cfg.Configuration;
 	
 	public static void main(String[] args) {
 
-		Student stud=new Student(1, "Anil", "male", 5000);
+		Student stud=new Student(1, "java", "male", 5000);
 		
-		Configuration cfg = new Configuration().configure();	
 		
-		SessionFactory sessionFactory =cfg.buildSessionFactory();
+		SessionFactory sessionFactory = HibernateConfiguration.getSessionFactory();
 		
 		Session session=sessionFactory.openSession();
 		
