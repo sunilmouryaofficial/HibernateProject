@@ -16,7 +16,7 @@
 	<property name="hbm2ddl.auto">create</property>
 	<property name="show_sql">true</property>
 	
-	<mapping resource="Student.hbm.xml" />
+	<mapping class="com.learning.entity.Student" />
 	
 	</session-factory>
 	</hibernate-configuration>	

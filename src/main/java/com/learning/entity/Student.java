@@ -1,15 +1,20 @@
 package com.learning.entity;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+
+@Entity
 public class Student {
-	
+	@Id
 	private int rollNo;
 	private String name;
 	private String gender;
+	@Column(name="years")
 	private int age;
 	
 	public Student(int rollNo, String name, String gender, int age) {
-		super();
-		this.rollNo = rollNo;
+ 		this.rollNo = rollNo;
 		this.name = name;
 		this.gender = gender;
 		this.age = age;
