@@ -1,28 +1,74 @@
 package com.learning.main;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
 import com.learning.configuration.HibernateConfiguration;
 import com.learning.entity.Student;
 
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.hibernate.cfg.Configuration;
 
+public class Main {
 
- public class Main {
-	
-	
 	public static void main(String[] args) {
 
-		Student stud=new Student(5,"Sachin", "male", 22);
+		Scanner sc = new Scanner(System.in);
+		List<Student> list = new ArrayList<>();
+
+		String name = null;
+		int roll = 0;
+		String gender = null;
+		int age = 0;
 		
-		
+		char ch;
+		do {
+		System.out.println("Do you want to add a student?(Y/N)");
+		 ch = sc.next().charAt(0);
+
+		if (ch == 'Y' || ch == 'y') {
+
+			 
+				System.out.println("Enter the name: ");
+				name = sc.next();
+
+				System.out.println("Enter gender: ");
+				gender = sc.next();
+
+				System.out.println("Enter roll no: ");
+				roll = sc.nextInt();
+
+				System.out.println("Enter age: ");
+				age = sc.nextInt();
+
+				Student stud = new Student(roll, name, gender, age);
+
+				list.add(stud);
+
+				System.out.println("Do you want to add a student?(Y/N)");
+				ch = sc.next().charAt(0);
+			}
+		}while (ch == 'Y' || ch == 'y');
+
 		SessionFactory sessionFactory = HibernateConfiguration.getSessionFactory();
-		
-		Session session=sessionFactory.openSession();
-		
-		session.persist(stud);
-		
-		session.beginTransaction().commit();
-        
+
+		Session session = sessionFactory.openSession();
+
+		Transaction transaction = session.beginTransaction();
+
+		try {
+
+			for (Student stud : list) {
+				session.persist(stud);
+			}
+
+			transaction.commit();
+
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+
 	}
 }
