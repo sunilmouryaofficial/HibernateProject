@@ -9,7 +9,6 @@ import com.learning.entity.Student;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.cfg.Configuration;
 
 public class Main {
 
@@ -22,15 +21,14 @@ public class Main {
 		int roll = 0;
 		String gender = null;
 		int age = 0;
-		
+//create
 		char ch;
 		do {
-		System.out.println("Do you want to add a student?(Y/N)");
-		 ch = sc.next().charAt(0);
+			System.out.println("Do you want to add a student?(Y/N)");
+			ch = sc.next().charAt(0);
 
-		if (ch == 'Y' || ch == 'y') {
+			if (ch == 'Y' || ch == 'y') {
 
-			 
 				System.out.println("Enter the name: ");
 				name = sc.next();
 
@@ -47,10 +45,10 @@ public class Main {
 
 				list.add(stud);
 
-				System.out.println("Do you want to add a student?(Y/N)");
-				ch = sc.next().charAt(0);
 			}
-		}while (ch == 'Y' || ch == 'y');
+		} while (ch == 'Y' || ch == 'y');
+		
+		
 
 		SessionFactory sessionFactory = HibernateConfiguration.getSessionFactory();
 
@@ -70,5 +68,19 @@ public class Main {
 			e.printStackTrace();
 		}
 
+		// read 
+		
+		System.out.println("Do you want to find a student(y/n):  ");
+		char stud=sc.next().charAt(0);
+		
+		if(stud=='y' || stud=='Y') {
+			Student student =session.find(Student.class,18);
+			System.out.println(student);
+
+		}
+		
+		
+		
+		
 	}
 }

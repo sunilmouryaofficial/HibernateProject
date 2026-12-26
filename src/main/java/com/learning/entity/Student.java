@@ -19,6 +19,10 @@ public class Student {
 		this.gender = gender;
 		this.age = age;
 	}
+	
+	public Student () {
+		
+	}
 	public int getRollNo() {
 		return rollNo;
 	}
