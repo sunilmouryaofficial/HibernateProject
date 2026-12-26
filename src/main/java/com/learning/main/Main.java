@@ -9,6 +9,8 @@ import com.learning.entity.Student;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
+import org.hibernate.query.MutationQuery;
+import org.hibernate.query.Query;
 
 public class Main {
 
@@ -47,8 +49,6 @@ public class Main {
 
 			}
 		} while (ch == 'Y' || ch == 'y');
-		
-		
 
 		SessionFactory sessionFactory = HibernateConfiguration.getSessionFactory();
 
@@ -62,25 +62,41 @@ public class Main {
 				session.persist(stud);
 			}
 
-			transaction.commit();
+	//		transaction.commit();
 
 		} catch (Exception e) {
 			e.printStackTrace();
 		}
 
-		// read 
-		
+		// read
+
 		System.out.println("Do you want to find a student(y/n):  ");
-		char stud=sc.next().charAt(0);
-		
-		if(stud=='y' || stud=='Y') {
-			Student student =session.find(Student.class,18);
+		char stud = sc.next().charAt(0);
+
+		if (stud == 'y' || stud == 'Y') {
+			Student student = session.find(Student.class, 18);
 			System.out.println(student);
 
 		}
+
+		Query query = session.createQuery("from Student", Student.class);
+	List lis = query.list();
+		System.out.println(lis);
+
 		
+		//Update 
+		MutationQuery update = session.createMutationQuery("update Student set name =:n where rollno=:i");
+		update.setParameter("n", "Vinod");
+		update.setParameter("i", 18);
+		update.executeUpdate();
 		
-		
+		//Delete
+		MutationQuery delete = session.createMutationQuery("delete from Student where rollno=:i");
+		delete.setParameter("i", 18);
+
+
+		delete.executeUpdate();
+		transaction.commit();
 		
 	}
 }
