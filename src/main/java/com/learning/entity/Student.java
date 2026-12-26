@@ -2,16 +2,20 @@ package com.learning.entity;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 
 @Entity
 public class Student {
 	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private int rollNo;
 	private String name;
 	private String gender;
-	@Column(name="years")
+	@Column
 	private int age;
+	
 	
 	public Student(int rollNo, String name, String gender, int age) {
  		this.rollNo = rollNo;

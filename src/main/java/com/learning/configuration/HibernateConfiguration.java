@@ -27,7 +27,7 @@ public class HibernateConfiguration {
 		
 		StandardServiceRegistry ssr= new StandardServiceRegistryBuilder().applySettings(hibernateProperties).build();
 		
-		Metadata metadata = new MetadataSources(ssr).addAnnotatedClass(com.learning.entity.Student.class).getMetadataBuilder().build();
+		Metadata metadata = new MetadataSources(ssr).addAnnotatedClasses(com.learning.entity.Student.class,com.learning.entity.Address.class).getMetadataBuilder().build();
 		
 		
 		return metadata.buildSessionFactory();
