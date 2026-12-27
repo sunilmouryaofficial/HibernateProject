@@ -16,7 +16,7 @@ public class Student {
 	private String gender;
 	private int age;
 	
-	@OneToOne(mappedBy = "student")
+	@OneToOne
 	private Address address;
 	
 	public Student( String name, String gender, int age) {
