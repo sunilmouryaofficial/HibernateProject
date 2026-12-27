@@ -5,6 +5,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToOne;
 
 @Entity
 public class Student {
@@ -13,12 +14,13 @@ public class Student {
 	private int rollNo;
 	private String name;
 	private String gender;
-	@Column
 	private int age;
 	
+	@OneToOne(mappedBy = "student")
+	private Address address;
 	
-	public Student(int rollNo, String name, String gender, int age) {
- 		this.rollNo = rollNo;
+	public Student( String name, String gender, int age) {
+ 		
 		this.name = name;
 		this.gender = gender;
 		this.age = age;
@@ -27,6 +29,16 @@ public class Student {
 	public Student () {
 		
 	}
+	
+	
+	public Address getAddress() {
+		return address;
+	}
+
+	public void setAddress(Address address) {
+		this.address = address;
+	}
+
 	public int getRollNo() {
 		return rollNo;
 	}
@@ -55,6 +67,8 @@ public class Student {
 	public String toString() {
 		return "Student [rollNo=" + rollNo + ", name=" + name + ", gender=" + gender + ", age=" + age + "]";
 	}
+
+	 
 	
 	
 	
