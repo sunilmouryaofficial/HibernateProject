@@ -20,7 +20,7 @@ public class Student {
 	private String gender;
 	private int age;
 	
-	@OneToMany 
+	@OneToMany(mappedBy = "student")
 	private List<Address> address;
 	
 	public Student( String name, String gender, int age) {

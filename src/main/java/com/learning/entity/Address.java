@@ -14,6 +14,9 @@ public class Address {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private int id;
 	private String city, state;
+	
+	@ManyToOne
+	private Student student;
 
 	public Address() {
 		super();
@@ -24,6 +27,16 @@ public class Address {
 		this.id = id;
 		this.city = city;
 		this.state = state;
+	}
+
+	
+	
+	public Student getStudent() {
+		return student;
+	}
+
+	public void setStudent(Student student) {
+		this.student = student;
 	}
 
 	public int getId() {

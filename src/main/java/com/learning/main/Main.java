@@ -23,6 +23,13 @@ public class Main {
 		Address address2 = new Address("noida", "UP");
 		Address address3 = new Address("gzb", "UP");
 		Address address4 = new Address("ayodhya", "UP");
+		
+		address1.setStudent(student);
+		address2.setStudent(student);
+		address3.setStudent(student);
+		address4.setStudent(student);
+
+		
 
 		List <Address> address=new ArrayList<>(); 
 		address.add(address1);
@@ -49,6 +56,30 @@ public class Main {
 		
 		
 		transaction.commit();
+		
+		Student stud=session.find(Student.class, 1);
+		
+		System.out.println(stud);
+		System.out.println(stud.getAddress());
+		
+		Address add1=session.find(Address.class,1);
+		Address add2=session.find(Address.class,2);
+		Address add3=session.find(Address.class,3);
+		Address add4=session.find(Address.class,4);
+		
+		System.out.println(add1);
+		System.out.println(add1.getStudent());
+		
+		System.out.println(add2);
+		System.out.println(add2.getStudent());
+		
+		System.out.println(add3);
+		System.out.println(add3.getStudent());
+
+		System.out.println(add4);
+		System.out.println(add4.getStudent());
+
+
 		
 
 
