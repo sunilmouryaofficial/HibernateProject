@@ -17,13 +17,22 @@ public class Main {
 
 	public static void main(String[] args) {
 
-		Student student = new Student("harsh", "Male", 26);
+		Student student = new Student("Sunil", "Male", 22);
 
-		Address address = new Address("Noida", "UP");
+		Address address1 = new Address("meerut", "UP");
+		Address address2 = new Address("noida", "UP");
+		Address address3 = new Address("gzb", "UP");
+		Address address4 = new Address("ayodhya", "UP");
+
+		List <Address> address=new ArrayList<>(); 
+		address.add(address1);
+		address.add(address2);
+		address.add(address3);
+		address.add(address4);
+
 		
 		student.setAddress(address);
-		address.setStudent(student);
-		
+				
 		SessionFactory sessionFactory = HibernateConfiguration.getSessionFactory();
 
 		Session session = sessionFactory.openSession();
@@ -31,15 +40,17 @@ public class Main {
 		Transaction transaction = session.beginTransaction();
 
 		session.persist(student);
-		session.persist(address);
+		
+		session.persist(address1);
+		session.persist(address2);
+		session.persist(address3);
+		session.persist(address4);
+
+		
 		
 		transaction.commit();
 		
-		System.out.println(session.find(Student.class, 1));
-		System.out.println(student.getAddress());
-		
-		System.out.println(session.find(Address.class, 1));
-		System.out.println(address.getStudent());
+
 
 	}
 }

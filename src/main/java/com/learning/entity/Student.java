@@ -1,10 +1,16 @@
 package com.learning.entity;
 
+import java.util.List;
+
+import org.hibernate.annotations.Cascade;
+
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.OneToOne;
 
 @Entity
@@ -16,8 +22,8 @@ public class Student {
 	private String gender;
 	private int age;
 	
-	@OneToOne
-	private Address address;
+	@OneToMany 
+	private List<Address> address;
 	
 	public Student( String name, String gender, int age) {
  		
@@ -29,13 +35,13 @@ public class Student {
 	public Student () {
 		
 	}
-	
-	
-	public Address getAddress() {
+	 
+
+	public List<Address> getAddress() {
 		return address;
 	}
 
-	public void setAddress(Address address) {
+	public void setAddress(List<Address> address) {
 		this.address = address;
 	}
 
